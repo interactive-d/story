@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Wish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0f0f0f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .bg-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255,0,128,0.35), transparent 70%);
+      filter: blur(50px);
+      animation: moveGlow 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes moveGlow {
+      from {
+        transform: translate(-100px, -50px);
+      }
+      to {
+        transform: translate(120px, 80px);
+      }
+    }
+
+    .phone {
+      width: 360px;
+      height: 720px;
+      background: #000;
+      border-radius: 40px;
+      overflow: hidden;
+      border: 4px solid #222;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .story-header {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: absolute;
+      top: 0;
+      width: 100%;
+      z-index: 5;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #ff0080;
+      object-fit: cover;
+    }
+
+    .profile-info h4 {
+      color: white;
+      font-size: 14px;
+    }
+
+    .profile-info p {
+      color: #bbb;
+      font-size: 11px;
+    }
+
+    .dots {
+      color: white;
+      font-size: 24px;
+    }
+
+    .story-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      opacity: 0.75;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 50%);
+    }
+
+    .content {
+      position: absolute;
+      bottom: 120px;
+      width: 100%;
+      text-align: center;
+      padding: 20px;
+      z-index: 3;
+      animation: fadeUp 1.5s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .content h1 {
+      color: white;
+      font-size: 36px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .content span {
+      color: #ff4fa3;
+    }
+
+    .content p {
+      color: #ddd;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .music-bar {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      padding: 12px 18px;
+      border-radius: 20px;
+      color: white;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 5;
+    }
+
+    .music-bar::before {
+      content: '🎵';
+      font-size: 18px;
+    }
+
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: rgba(255, 105, 180, 0.8);
+      animation: float 6s linear infinite;
+      font-size: 18px;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-850px) scale(1.8);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <div class="phone">
+
+    <img class="story-image" src="fav.png?q=80&w=1200&auto=format&fit=crop" alt="Birthday">
+
+    <div class="overlay"></div>
+
+    <div class="story-header">
+      <div class="profile">
+        <img src="fav.png?q=80&w=500&auto=format&fit=crop" alt="profile">
+        <div class="profile-info">
+          <h4>deeeaaah ✨</h4>
+          <p>Birthday Story</p>
+        </div>
+      </div>
+
+      <div class="dots">⋮</div>
+    </div>
+
+    <div class="hearts">
+      <div class="heart" style="left:10%; animation-delay:0s;">❤</div>
+      <div class="heart" style="left:30%; animation-delay:1s;">❤</div>
+      <div class="heart" style="left:50%; animation-delay:2s;">❤</div>
+      <div class="heart" style="left:70%; animation-delay:3s;">❤</div>
+      <div class="heart" style="left:85%; animation-delay:4s;">❤</div>
+    </div>
+
+    <div class="content">
+      <h1>Happy Birthday <span>Nikki❤</span> 🎂</h1>
+      <p>
+        Every moment with you feels magical ✨<br>
+        Wishing you endless happiness, smiles, love & success today and forever 💖
+      </p>
+    </div>
+
+    <div class="music-bar">
+	<button class="btn" onclick="openStory()">	
+		
+      Next Nikki❤
+	  </button>
+    </div>
+
+  </div>
+<script>
+  function openStory(){
+    window.location.href = "https://nikki-liard.vercel.app/";
+}</script>
+</body>
+</html>
